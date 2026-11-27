@@ -16,3 +16,6 @@
 .idea/
 .DS_Store
 Thumbs.db
+
+# 本地工具目录
+.zcode/
