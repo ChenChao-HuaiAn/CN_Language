@@ -1,21 +1,2 @@
-# 构建产物
-构建/
-外部数据/
-*.o
-*.obj
-*.a
-*.lib
-*.so
-*.dll
-*.exe
-*.pdb
-*.ilk
-
-# 编辑器与系统文件
-.vscode/
-.idea/
-.DS_Store
-Thumbs.db
-
-# 本地工具目录
-.zcode/
+# 迁移临时产物（脚本保留，备份与号表不入库）
+.migration/重编前备份/
