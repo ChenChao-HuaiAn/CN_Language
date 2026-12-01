@@ -1,2 +1,2 @@
-# 迁移临时产物（脚本保留，备份与号表不入库）
-.migration/重编前备份/
+# 迁移临时工作区（正式产物已落到 scripts/board/）
+.migration/

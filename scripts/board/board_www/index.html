@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CN Language · 任务看板</title>
+<link rel="stylesheet" href="board.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <div class="mark">CN</div>
+      <div><div class="brand-name">CN Language</div><div class="brand-sub">编译器 · C11 实现</div></div>
+    </div>
+    <div class="nav-cap">阶段</div>
+    <nav class="nav" aria-label="阶段" id="nav-phase">
+      <button class="nav-item" data-phase="P1" type="button"><span class="ph">P1</span><span class="label">规范修订</span><span class="n" id="n-P1">0</span></button>
+      <button class="nav-item" data-phase="P2" type="button"><span class="ph">P2</span><span class="label">编译器实现</span><span class="n" id="n-P2">0</span></button>
+      <button class="nav-item" data-phase="P3" type="button"><span class="ph">P3</span><span class="label">生态建设</span><span class="n" id="n-P3">0</span></button>
+    </nav>
+    <div class="nav-cap">全部</div>
+    <nav class="nav" aria-label="看板板块">
+      <button class="nav-item active" data-page="tasks" type="button"><span class="ph">Σ</span><span class="label">所有任务</span><span class="n" id="nav-tasks">0</span></button>
+      <button class="nav-item" data-page="lessons" type="button"><span class="ph">!</span><span class="label">教训</span></button>
+    </nav>
+    <div class="side-foot">
+      <div class="archive"><span class="dot"></span>旧看板已归档 · 只读</div>
+      <div class="user"><span class="avatar" id="avatar">AI</span><span id="who">只读</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div class="title-wrap">
+        <h2 id="page-title">任务</h2>
+        <div class="subtitle" id="page-sub">列表台账 · 按状态分页 · 只读视图</div>
+      </div>
+      <label class="search">
+        <input id="q" type="search" placeholder="搜索标题 / 备注…" aria-label="搜索任务">
+      </label>
+      <button class="icon-btn" id="refresh" type="button" aria-label="刷新" title="刷新">↻</button>
+      <span class="readonly-note">只读 · 写操作由 AI CLI 完成</span>
+    </header>
+
+    <section class="page" id="page-tasks">
+      <div class="stats">
+        <div class="stat all" data-status="all"><div class="k"><span class="dot"></span>全部</div><div class="v" data-count="all">0</div></div>
+        <div class="stat todo" data-status="todo"><div class="k"><span class="dot"></span>待办</div><div class="v" data-count="todo">0</div></div>
+        <div class="stat doing" data-status="doing"><div class="k"><span class="dot"></span>进行中</div><div class="v" data-count="doing">0</div></div>
+        <div class="stat paused" data-status="paused"><div class="k"><span class="dot"></span>挂起</div><div class="v" data-count="paused">0</div></div>
+        <div class="stat waiting" data-status="waiting"><div class="k"><span class="dot"></span>待批准</div><div class="v" data-count="waiting">0</div></div>
+        <div class="stat done" data-status="done"><div class="k"><span class="dot"></span>完成</div><div class="v" data-count="done">0</div></div>
+      </div>
+
+      <div class="toolbar">
+        <div class="seg" id="view-switch">
+          <button data-view="list" type="button">列表</button>
+          <button class="on" data-view="board" type="button">看板</button>
+        </div>
+        <span class="hint" id="archive-hint">归档任务默认隐藏</span>
+        <span class="spacer"></span>
+        <button class="chip" id="show-archived" type="button">含归档</button>
+      </div>
+
+      <div class="domwrap" id="domwrap">
+        <div class="domlabel">领域</div>
+        <div class="doms" id="doms"></div>
+      </div>
+
+      <div class="args">
+        <div class="arg">
+          <label>类型</label>
+          <select id="f-type">
+            <option value="">全部</option>
+            <option>设计</option><option>补全</option><option>修正</option>
+            <option>实现</option><option>验证</option><option>缺陷</option>
+          </select>
+        </div>
+        <div class="arg">
+          <label>优先级</label>
+          <select id="f-prio">
+            <option value="">全部</option>
+            <option>P0</option><option>P1</option><option>P2</option>
+          </select>
+        </div>
+        <span class="spacer"></span>
+        <div class="seg">
+          <button data-view="list" type="button">列表</button>
+          <button class="on" data-view="board" type="button">看板</button>
+        </div>
+      </div>
+
+      <div id="view-list" hidden>
+        <div class="listbar">
+          <div class="status-tabs" id="status-tabs">
+            <button class="on" data-status="all" type="button">全部 <span class="n">0</span></button>
+            <button data-status="todo" type="button">待办 <span class="n">0</span></button>
+            <button data-status="doing" type="button">进行中 <span class="n">0</span></button>
+            <button data-status="paused" type="button">挂起 <span class="n">0</span></button>
+            <button data-status="waiting" type="button">待批准 <span class="n">0</span></button>
+            <button data-status="done" type="button">完成 <span class="n">0</span></button>
+          </div>
+          <span class="spacer"></span>
+          <span id="page-info">第 1 / 1 页</span>
+          <button class="btn" id="prev" type="button">上一页</button>
+          <button class="btn" id="next" type="button">下一页</button>
+        </div>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead><tr><th>号</th><th>任务</th><th>领域</th><th>类型</th><th>状态</th><th>优先级</th><th>更新</th></tr></thead>
+            <tbody id="task-rows"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="kanban" id="view-board"></div>
+    </section>
+
+    <section class="page" id="page-decisions" hidden>
+      <div class="list" id="dec-list"></div>
+    </section>
+
+    <section class="page" id="page-handoff" hidden>
+      <div class="list" id="handoff-list"></div>
+    </section>
+
+    <section class="page" id="page-lessons" hidden>
+      <div class="list" id="lessons-list"></div>
+    </section>
+
+    <section class="page" id="page-coverage" hidden>
+      <div class="listbar">
+        <span>测试覆盖矩阵 · 行=单元，列=用例类型；点单元格看用例</span>
+        <span class="spacer"></span>
+        <div class="legend">
+          <span><i class="sw ok"></i>已覆盖</span>
+          <span><i class="sw partial"></i>部分</span>
+          <span><i class="sw miss"></i>缺</span>
+          <span><i class="sw exempt"></i>豁免</span>
+        </div>
+      </div>
+      <div class="matrix-wrap">
+        <table class="matrix">
+          <thead><tr><th>覆盖单元</th><th>正例</th><th>边界例</th><th>负例</th><th>端到端</th><th>覆盖度</th></tr></thead>
+          <tbody id="matrix-body"></tbody>
+        </table>
+      </div>
+      <div class="cov-detail" id="cov-detail">
+        <h4>点击矩阵单元格</h4>
+        <p class="hint">这里会显示该单元、该类型的用例清单。</p>
+      </div>
+    </section>
+
+    <section class="page" id="page-map" hidden>
+      <div class="map-stats" id="map-stats"></div>
+      <div class="map-card">
+        <div class="map-card-head">
+          <h3>治理前后</h3>
+          <span class="hint">灰 = 治理前，彩色 = 治理后</span>
+        </div>
+        <div class="map-rows" id="map-compare"></div>
+      </div>
+      <div class="map-cols">
+        <div class="map-card" id="map-fallback"></div>
+        <div class="map-card" id="map-match"></div>
+        <div class="map-card map-card-wide" id="map-missing"></div>
+      </div>
+      <p class="hint" id="map-foot"></p>
+    </section>
+
+    <div class="overlay" id="overlay"></div>
+
+    <aside class="drawer" id="drawer" aria-hidden="true">
+      <div class="drawer-head">
+        <h3 id="d-title">任务标题</h3>
+        <button class="icon-btn" id="d-close" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="drawer-body">
+        <div class="kv">
+          <div class="k">任务号</div><div class="v" id="d-id">#1</div>
+          <div class="k">优先级</div><div class="v" id="d-pri">P1</div>
+          <div class="k">状态</div><div class="v" id="d-status">待办</div>
+          <div class="k">归属</div><div class="v" id="d-owner">—</div>
+          <div class="k">分支</div><div class="v" id="d-branch">—</div>
+          <div class="k">当前动作</div><div class="v" id="d-work">—</div>
+          <div class="k">阻塞原因</div><div class="v" id="d-block">—</div>
+          <div class="k">恢复条件</div><div class="v" id="d-recover">—</div>
+          <div class="k">收口 sha</div><div class="v" id="d-sha">—</div>
+          <div class="k">更新</div><div class="v" id="d-updated">—</div>
+        </div>
+        <div>
+          <div class="kv"><div class="k">备注</div><div class="v"></div></div>
+          <div class="note" id="d-note">—</div>
+        </div>
+      </div>
+    </aside>
+
+    <aside class="drawer" id="cov-drawer" aria-hidden="true">
+      <div class="drawer-head">
+        <h3 id="cov-d-title">覆盖用例</h3>
+        <button class="icon-btn" id="cov-d-close" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="drawer-body" id="cov-d-body"></div>
+    </aside>
+
+    <div class="modal" id="dec-modal" aria-hidden="true">
+      <div class="modal-head"><h3 id="dec-title">裁决项</h3><button class="icon-btn" id="dec-close" type="button" aria-label="关闭">✕</button></div>
+      <div class="modal-body">
+        <div class="dec-meta" id="dec-meta"></div>
+        <div class="dec-explain" id="dec-explain"></div>
+        <div id="dec-options"></div>
+        <div id="dec-record"></div>
+      </div>
+      <div class="modal-foot"><button class="btn" id="dec-cancel" type="button">关闭</button></div>
+    </div>
+  </main>
+</div>
+<script src="board.js"></script>
+</body>
+</html>
